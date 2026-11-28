@@ -1,17 +1,27 @@
-<div align="center">
-
 # Roots · Family Archive
 
-**A private, offline-first family tree and memory archive that lives entirely in your browser.**
-No accounts, no servers, no tracking. Your family's records never leave your device.
+> A private, offline-first family tree and memory archive that lives entirely in your browser — no accounts, no servers, no tracking.
 
-[**Live demo**](https://siddhu-123.github.io/roots-family-archive/) · [Features](#features) · [Quick start](#quick-start) · [Backups](#backups)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Status](https://img.shields.io/badge/status-active-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
+
+[Live demo](https://siddhu-123.github.io/roots-family-archive/) · [Quick start](#quick-start) · [Backups](#backups)
 
 ![Roots family tree view](docs/screenshots/tree.png)
 
-</div>
-
 > The demo opens with a **fictional sample family** (the Rao family, 12 members across 4 generations). Choose **Start my family** to replace it with your own archive. Everything you enter is stored in your own browser (IndexedDB).
+
+## At a glance
+
+| | |
+|---|---|
+| **What** | Family tree, memories and GEDCOM archive stored only in the browser |
+| **Stack** | React 19, TypeScript, Vite, React Flow + dagre, Dexie, Zod |
+| **Status** | Complete |
+| **Run it** | `npm ci && npm run dev` |
 
 ## Features
 
@@ -25,6 +35,23 @@ No accounts, no servers, no tracking. Your family's records never leave your dev
 - **GEDCOM import and export** for moving genealogy records to and from other tools.
 - **Installable PWA** that works offline, with a responsive layout down to 320 px and adjustable text size.
 
+## Progress
+
+| Area / Feature | Status | Notes |
+|---|---|---|
+| Family tree views and layout | ✅ Done | React Flow + dagre, minimap, keyboard nav |
+| Person editing and relationships | ✅ Done | Indian naming fields, approximate dates |
+| Memories and media | ✅ Done | Photos, documents, recipes, voice recordings |
+| Interview prompts | ✅ Done | Saved drafts per conversation |
+| Timeline and profiles | ✅ Done | Life events and places |
+| IndexedDB persistence | ✅ Done | Atomic saves, stale-tab guard |
+| Recovery snapshots | ✅ Done | 30 kept, oldest pruned |
+| ZIP backup and restore | ✅ Done | Validated, previewed before replacing |
+| GEDCOM import / export | ✅ Done | Media not included |
+| PWA and offline support | ✅ Done | `vite-plugin-pwa` |
+| Unit and browser test suites | ✅ Done | Vitest (36 tests) and Playwright |
+| Multi-device sync | ⏳ Planned | Not supported today; archive is local by design |
+
 ## Screenshots
 
 | Memories | Members |
@@ -32,10 +59,6 @@ No accounts, no servers, no tracking. Your family's records never leave your dev
 | ![Memories](docs/screenshots/memories.png) | ![Members](docs/screenshots/members.png) |
 
 <p align="center"><img src="docs/screenshots/mobile-tree.png" alt="Mobile family tree" width="260"></p>
-
-## Tech stack
-
-React 19 · TypeScript · Vite · `@xyflow/react` + `@dagrejs/dagre` · Dexie · react-hook-form + Zod · Radix UI · `fflate` (ZIP) · `read-gedcom` · `vite-plugin-pwa` · Vitest · Playwright.
 
 ## Quick start
 
@@ -86,11 +109,24 @@ src/
   PeopleView.tsx, Profile.tsx, PersonEditor.tsx, Relationships.tsx
   Memories.tsx, Interview.tsx, Timeline.tsx
   BackupsView.tsx, backup.ts, gedcom.ts, interop.ts
+  Settings.tsx, ui.tsx, styles.css    settings, shared UI primitives, styles
   model.ts, storage.tsx    data model, dates, IndexedDB persistence
   seed.ts                  fictional Rao family sample
 tests/                     Vitest unit tests and Playwright specs
 scripts/                   screenshot capture
+docs/screenshots/          README images
 ```
+
+## Tech stack
+
+- React 19 + TypeScript + Vite
+- `@xyflow/react` + `@dagrejs/dagre` for the tree
+- Dexie / IndexedDB for local storage
+- react-hook-form + Zod for forms and validation
+- Radix UI dialogs and menus
+- `fflate` for ZIP archives, `read-gedcom` for GEDCOM
+- `vite-plugin-pwa` for the installable offline app
+- Vitest and Playwright for tests
 
 ## Known limitations
 
@@ -99,9 +135,9 @@ scripts/                   screenshot capture
 - GEDCOM round-trips are lossy for parent/sibling link details (dates, places, status are exported only as notes).
 - Tested in Chrome only; Safari, Firefox and real microphone hardware are untested.
 
-## Third-party libraries
+## Credits
 
-See [THIRD_PARTY.md](THIRD_PARTY.md).
+Third-party libraries are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## License
 
